@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character — Birthday GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pixel-art.css">
+    <link rel="stylesheet" href="../css/new-screens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="character-select">
+    <div class="screen character-select crt-effect active" data-screen="character-select">
+        <h2 class="pixel-title-small">CHARACTER SELECTION</h2>
+        <div class="character-grid character-grid--solo">
+            <div class="character-card player-1 pixel-border character-card--solo">
+                <div class="card-header pixel-text-small">MAIN PLAYER</div>
+                <div class="stat-list">
+                    <div class="stat-item">
+                        <span class="stat-label pixel-text-small">NAME:</span>
+                        <span class="stat-value pixel-text-small" data-stat="name">Mohammed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label pixel-text-small">CLASS:</span>
+                        <span class="stat-value pixel-text-small">CERTIFIED BEST GUY</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label pixel-text-small">ABILITY:</span>
+                        <span class="stat-value pixel-text-small">MAKES LIFE MORE FUN WITHOUT TRYING</span>
+                    </div>
+                   
+                    <div class="stat-item">
+                        <span class="stat-label pixel-text-small">MAIN CHARACTER ENERGY:</span>
+                        <span class="stat-value pixel-text-small">110 (THE BEST AS USUAL)</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label pixel-text-small">BIRTHDAY HEART:</span>
+                        <span class="stat-value pixel-text-small">BIG. ALWAYS HAS BEEN.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="pixel-btn back-btn" href="../index.html">◀ BACK TO MENU</a>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+    <script type="module" src="../js/subpage.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Magic — Birthday GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pixel-art.css">
+    <link rel="stylesheet" href="../css/new-screens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="final">
+    <div class="screen final-screen crt-effect active" data-screen="final">
+        <div class="final-loading" id="final-loading">
+            <h2 class="pixel-title">BIRTHDAY MAGIC LOADING...</h2>
+            <div class="pixel-progress-bar">
+                <div class="pixel-progress-fill" id="final-progress"></div>
+            </div>
+            <div class="progress-text pixel-text-small" id="final-progress-text">0%</div>
+            <p class="eta pixel-subtitle">ETA: SOON™</p>
+        </div>
+        <div class="final-message" id="final-message" style="display: none;">
+            <p class="quote pixel-text">
+                YEAR 29 — DONE.<br>
+                QUESTS: MOST OF THEM COMPLETED.<br>
+                MEMORIES: SAVED.<br>
+                HAPPY BIRTHDAY, MOHAMMED.<br>
+            </p>
+            <a class="pixel-btn continue-btn" href="../index.html">PLAY AGAIN 🎮</a>
+        </div>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+    <script type="module" src="../js/subpage.js"></script>
+</body>
+</html>

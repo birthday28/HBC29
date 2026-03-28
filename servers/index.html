@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Link — Birthday GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pixel-art.css">
+    <link rel="stylesheet" href="../css/new-screens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="servers">
+    <div class="screen servers-screen crt-effect active" data-screen="servers">
+        <h2 class="pixel-title-small">◈ CONNECTION STATUS ◈</h2>
+
+        <div class="connection-map-container">
+            <img src="../assets/images/map.png" alt="Party route map" class="connection-map-image">
+        </div>
+
+        <div class="connection-stats pixel-border">
+            <p class="pixel-text-small connection-status-rally">TWO LOCATIONS.</p>
+            <p class="pixel-text-small connection-status-rally">ONE SIGNAL.</p>
+            <p class="pixel-text-small connection-status-rally connection-status-rally-last">ZERO LAG.</p>
+            <p class="pixel-text-small">ORIGIN POINT — <span data-connection-origin class="strong">[CITY 1]</span> 📍</p>
+            <p class="pixel-text-small">DESTINATION — <span data-connection-destination class="strong">[CITY 2]</span> 📍</p>
+            <p class="pixel-text-small">DISTANCE — <span class="strong">DOESN'T MATTER TODAY</span></p>
+            <p class="pixel-text-small">CONNECTION — <span class="strong">STABLE. ALWAYS HAS BEEN.</span></p>
+            <p class="pixel-text-small">PING — <span class="warning">HIGH</span></p>
+            <p class="pixel-text-small">WORTH IT — <span class="warning">HIGHER</span></p>
+        </div>
+        <a class="pixel-btn back-btn" href="../index.html">◀ BACK TO MENU</a>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+    <script type="module" src="../js/subpage.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Mini Game — Birthday GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/pixel-art.css">
+    <link rel="stylesheet" href="../css/new-screens.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-page="minigame">
+    <!-- Particles first so the game screen stacks above for hit-testing -->
+    <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+    <div class="screen stats-screen crt-effect active" data-screen="minigame">
+        <h2 class="pixel-title-small">🧩 BIRTHDAY MINI GAME</h2>
+        <p class="pixel-text-tiny">CATCH THE CAKE (+10). DON'T TAP THE SOUR LEMON (−20). 30 SECONDS.</p>
+        <div class="stats-container pixel-border">
+            <p class="pixel-text-small" id="mg-hud">SCORE <span id="mg-score">0</span> · HIGH <span id="mg-high">0</span> · TIME <span id="mg-time">30</span></p>
+            <!-- Playfield above decorative layers: isolate + high z-index so taps reach the canvas -->
+            <div id="mg-frame" style="position:relative;z-index:30;isolation:isolate;margin:12px auto;max-width:min(100%,360px);">
+                <canvas id="mg-canvas" width="320" height="400" role="application" aria-label="Catch falling cakes, avoid sour lemons"></canvas>
+            </div>
+            <p class="pixel-text-tiny" id="mg-msg" aria-live="polite">TAP THE BOX BELOW TO START, THEN TAP WHAT FALLS.</p>
+            <button type="button" class="pixel-btn accept-btn" id="mg-start">START GAME</button>
+            <button type="button" class="pixel-btn" id="mg-restart" hidden>ONE MORE RUN</button>
+        </div>
+        <a class="pixel-btn back-btn" href="../index.html">◀ BACK TO MENU</a>
+    </div>
+
+    <script type="module" src="../js/subpage.js"></script>
+    <script>
+        (function () {
+            var HIGH_KEY = 'birthdayMinigameHighScore';
+            var frame = document.getElementById('mg-frame');
+            var canvas = document.getElementById('mg-canvas');
+            if (!canvas || !canvas.getContext) return;
+            var ctx = canvas.getContext('2d');
+            var scoreEl = document.getElementById('mg-score');
+            var highEl = document.getElementById('mg-high');
+            var timeEl = document.getElementById('mg-time');
+            var msgEl = document.getElementById('mg-msg');
+            var startBtn = document.getElementById('mg-start');
+            var restartBtn = document.getElementById('mg-restart');
+
+            var W = 320;
+            var H = 400;
+            var score = 0;
+            var timeLeft = 30;
+            var running = false;
+            var objects = [];
+            var spawnAcc = 0;
+            var lastT = 0;
+            var rafId = 0;
+            var timerId = null;
+            var lastPointerMs = 0;
+
+            canvas.style.display = 'block';
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+            canvas.style.touchAction = 'none';
+            canvas.style.cursor = 'pointer';
+            canvas.style.background = '#0f172a';
+            canvas.style.border = '4px solid var(--primary-turquoise, #40e0d0)';
+            canvas.style.boxSizing = 'border-box';
+
+            function loadHigh() {
+                var h = parseInt(localStorage.getItem(HIGH_KEY) || '0', 10) || 0;
+                highEl.textContent = String(h);
+                return h;
+            }
+            var highScore = loadHigh();
+
+            function setScore(n) {
+                score = n;
+                scoreEl.textContent = String(score);
+            }
+
+            function spawn() {
+                var type = Math.random() < 0.7 ? 'cake' : 'lemon';
+                objects.push({
+                    type: type,
+                    x: 24 + Math.random() * (W - 48),
+                    y: -36,
+                    vy: type === 'cake' ? 1.4 + Math.random() * 1.6 : 1.1 + Math.random() * 1.2,
+                    gone: false
+                });
+            }
+
+            function drawTitle() {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#40e0d0';
+                ctx.font = '10px "Press Start 2P", monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('TAP HERE', W / 2, H / 2 - 28);
+                ctx.fillText('TO START', W / 2, H / 2);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '8px "Press Start 2P", monospace';
+                ctx.fillText('CAKE = +10', W / 2, H / 2 + 40);
+                ctx.fillText('LEMON = -20', W / 2, H / 2 + 58);
+            }
+
+            function draw() {
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, W, H);
+                objects.forEach(function (o) {
+                    if (o.gone) return;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    if (o.type === 'cake') {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.font = '28px sans-serif';
+                        ctx.fillText('🎂', o.x, o.y);
+                    } else {
+                        ctx.font = '28px sans-serif';
+                        ctx.fillText('🍋', o.x, o.y);
+                    }
+                });
+            }
+
+            function step(ts) {
+                if (!running) return;
+                if (!lastT) lastT = ts;
+                var dt = Math.min(40, ts - lastT);
+                lastT = ts;
+
+                spawnAcc += dt;
+                if (spawnAcc > 480) {
+                    spawnAcc = 0;
+                    spawn();
+                }
+
+                objects.forEach(function (o) {
+                    if (o.gone) return;
+                    o.y += o.vy * (dt / 16);
+                });
+                objects = objects.filter(function (o) {
+                    return !o.gone && o.y < H + 50;
+                });
+
+                draw();
+                rafId = requestAnimationFrame(step);
+            }
+
+            function endGame() {
+                running = false;
+                lastT = 0;
+                if (timerId !== null) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                cancelAnimationFrame(rafId);
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem(HIGH_KEY, String(highScore));
+                    highEl.textContent = String(highScore);
+                }
+                var line = score > 100 ? 'NOT BAD' : 'TRY AGAIN';
+                msgEl.textContent = 'ROUND OVER — ' + line + ' — TAP THE BOX OR "ONE MORE RUN".';
+                startBtn.hidden = true;
+                restartBtn.hidden = false;
+                drawTitle();
+            }
+
+            function startGame() {
+                if (timerId !== null) {
+                    clearInterval(timerId);
+                    timerId = null;
+                }
+                cancelAnimationFrame(rafId);
+                objects = [];
+                setScore(0);
+                timeLeft = 30;
+                timeEl.textContent = '30';
+                spawnAcc = 0;
+                running = true;
+                lastT = 0;
+                msgEl.textContent = 'GO! TAP THE CAKES. LET THE LEMONS FALL PAST.';
+                startBtn.hidden = true;
+                restartBtn.hidden = true;
+                draw();
+                timerId = setInterval(function () {
+                    if (!running) return;
+                    timeLeft -= 1;
+                    timeEl.textContent = String(Math.max(0, timeLeft));
+                    if (timeLeft <= 0) endGame();
+                }, 1000);
+                rafId = requestAnimationFrame(step);
+            }
+
+            function canvasToGame(e) {
+                var rect = canvas.getBoundingClientRect();
+                var sx = W / rect.width;
+                var sy = H / rect.height;
+                return {
+                    cx: (e.clientX - rect.left) * sx,
+                    cy: (e.clientY - rect.top) * sy
+                };
+            }
+
+            function tryHit(cx, cy) {
+                var hit = null;
+                var bestY = -1;
+                objects.forEach(function (o) {
+                    if (o.gone) return;
+                    var rx = 34;
+                    var ry = 34;
+                    if (Math.abs(cx - o.x) < rx && Math.abs(cy - o.y) < ry && o.y > bestY) {
+                        bestY = o.y;
+                        hit = o;
+                    }
+                });
+                if (!hit) return;
+                hit.gone = true;
+                if (hit.type === 'cake') {
+                    setScore(score + 10);
+                } else {
+                    setScore(score - 20);
+                }
+            }
+
+            function onPointerDown(e) {
+                if (e.button !== undefined && e.button !== 0) return;
+                var now = Date.now();
+                if (now - lastPointerMs < 80) return;
+                lastPointerMs = now;
+
+                if (!running) {
+                    if (e.cancelable) e.preventDefault();
+                    startGame();
+                    return;
+                }
+
+                if (e.cancelable) e.preventDefault();
+                var p = canvasToGame(e);
+                tryHit(p.cx, p.cy);
+            }
+
+            canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
+            canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+            startBtn.addEventListener('click', function () {
+                startGame();
+            });
+            restartBtn.addEventListener('click', function () {
+                startGame();
+            });
+
+            drawTitle();
+        })();
+    </script>
+</body>
+</html>

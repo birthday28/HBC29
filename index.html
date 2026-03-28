@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday GAME</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pixel-art.css">
+    <link rel="stylesheet" href="css/new-screens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- SCREEN 1: LOADING -->
+    <div class="screen loading-screen crt-effect active" data-screen="loading">
+        <div class="loading-content">
+            <div class="pixel-loader">
+                <img src="./assets/pixel-sprites/pixel-star.svg" alt="Loading" class="pixel-heart-spin pixel-art">
+            </div>
+            <h1 class="pixel-text">LOADING...</h1>
+            <div class="pixel-progress-bar">
+                <div class="pixel-progress-fill"></div>
+            </div>
+            <div class="progress-text pixel-text-small">0%</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: MAIN MENU — links go to separate pages (see folders: quest/, play/, …) -->
+    <div class="screen main-menu crt-effect" data-screen="main-menu">
+        <div class="pixel-title-container">
+            <img src="./assets/pixel-sprites/pixel-star.svg" class="pixel-deco left pixel-art" alt="">
+            <h1 class="pixel-title">BIRTHDAY GAME</h1>
+            <img src="./assets/pixel-sprites/pixel-star.svg" class="pixel-deco right pixel-art" alt="">
+        </div>
+        <p class="pixel-subtitle">BIRTHDAY EDITION: TURNING 29</p>
+        <div class="pixel-save-display">
+            <img src="./assets/pixel-sprites/pixel-controller.svg" alt="" class="save-icon pixel-art">
+            <span>SAVE FILE: MOHAMMED — YEAR 28 COMPLETE</span>
+        </div>
+        <nav class="menu-buttons" role="navigation">
+            <a class="pixel-btn" href="play/index.html"><span class="btn-icon">▶</span> START GAME</a>
+           
+            <a class="pixel-btn" href="servers/index.html"><span class="btn-icon">◈</span> SERVER STATUS</a>
+            <a class="pixel-btn" href="patch-notes/index.html"><span class="btn-icon">📝</span> PATCH NOTES</a>
+          
+            <a class="pixel-btn" href="leaderboard/index.html"><span class="btn-icon">🏆</span> LEADERBOARD</a>
+            <a class="pixel-btn" href="minigame/index.html"><span class="btn-icon">🧩</span> MINI GAME</a>
+            <button class="pixel-btn exit-btn" type="button" aria-label="Exit Game">
+                <span class="btn-icon">✕</span> EXIT
+            </button>
+        </nav>
+        <img src="./assets/pixel-sprites/pixel-star.svg" class="floating-pixel star1 pixel-art" alt="">
+        <img src="./assets/pixel-sprites/pixel-star.svg" class="floating-pixel star2 pixel-art" alt="">
+        <div class="exit-denial" id="exit-denial" aria-live="polite">
+            <p class="pixel-text-small">NICE TRY. YOU'RE NOT LEAVING UNTIL YOU BLOW OUT THE CANDLES.</p>
+        </div>
+    </div>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
